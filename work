@@ -1,0 +1,27 @@
+/* ---- Intro: counter preloader + rolling word (premotio-style motion) ---- */
+.preloader{position:fixed;inset:0;z-index:999;background:var(--butter,#FFD447);display:grid;place-items:center;
+  clip-path:inset(0 0 0 0);transition:clip-path .9s cubic-bezier(.76,0,.24,1)}
+.preloader.done{clip-path:inset(0 0 100% 0)}
+.pl-inner{display:grid;justify-items:center;gap:14px;transition:transform .7s cubic-bezier(.76,0,.24,1),opacity .4s}
+.preloader.done .pl-inner{transform:translateY(-40px);opacity:0}
+.pl-logo{width:64px;height:64px;border-radius:16px;background:var(--plum,#2A1A2E);display:grid;place-items:center;
+  animation:plBob 1.2s ease-in-out infinite}
+.pl-logo svg{width:38px;height:38px}
+.pl-count{font-family:"IBM Plex Mono",monospace;font-size:15px;color:var(--plum,#2A1A2E);font-variant-numeric:tabular-nums;min-width:4ch;text-align:center}
+.pl-bar{width:140px;height:3px;border-radius:3px;background:rgba(42,26,46,.15);overflow:hidden}
+.pl-bar span{display:block;height:100%;background:var(--tomato,#E5462E);transform-origin:left;transform:scaleX(0)}
+@keyframes plBob{50%{transform:translateY(-6px) rotate(-4deg)}}
+html.intro-lock,html.intro-lock body{overflow:hidden}
+
+.roll{display:inline-flex;align-items:baseline;white-space:nowrap;color:var(--tomato-d,#C2341F)}
+.roll-paren{display:inline-block;transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+.roll-word{display:inline-block;position:relative;overflow:hidden;vertical-align:bottom;
+  transition:width .55s cubic-bezier(.76,0,.24,1);padding-bottom:.08em;margin-bottom:-.08em}
+.roll-word .ch{display:inline-block;transform:translateY(0);transition:transform .5s cubic-bezier(.76,0,.24,1),opacity .4s;transition-delay:calc(var(--c)*28ms)}
+.roll-word .ch.out{transform:translateY(-105%);opacity:0}
+.roll-word .ch.pre{transform:translateY(105%);opacity:0;transition:none}
+.roll.bump .roll-paren:first-child{transform:translateX(-.08em)}
+.roll.bump .roll-paren:last-child{transform:translateX(.08em)}
+@media (prefers-reduced-motion:reduce){.preloader{display:none}.roll-word .ch{transition:none}}
+.roll .sr-only{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+html,body{overflow-x:clip}
